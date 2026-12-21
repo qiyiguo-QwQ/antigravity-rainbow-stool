@@ -1,0 +1,31 @@
+{
+  "rainbow-stool-sync": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node notify_state.cjs working PreInvocation",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node notify_state.cjs working PreToolUse",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node notify_state.cjs idle Stop",
+        "timeout": 5
+      }
+    ]
+  }
+}

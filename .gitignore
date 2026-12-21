@@ -1,0 +1,20 @@
+# Dependencies & runtime state
+app/node_modules/
+prefs.json
+state.json
+*.log
+
+# Private / third-party custom 3D models (kept local, never pushed)
+custom_models/
+build_antigravity_logo.py
+
+# Early clay prototype scratch files
+build_clay_stool.py
+plastic_stool_clay.blend
+plastic_stool_clay.glb
+clay_hero_34.png
+clay_top_34.png
+clay_chubby_34.png
+
+# Blender backups
+*.blend1
