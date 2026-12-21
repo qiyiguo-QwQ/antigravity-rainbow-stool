@@ -1,5 +1,7 @@
 # Dependencies & runtime state
 app/node_modules/
+dist-release/
+*.zip
 prefs.json
 state.json
 *.log

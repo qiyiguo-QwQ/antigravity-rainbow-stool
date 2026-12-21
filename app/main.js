@@ -3,10 +3,12 @@ const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 
-const ROOT_DIR = path.resolve(__dirname, '..');
-const STATE_FILE = path.join(ROOT_DIR, 'state.json');
-const PREFS_FILE = path.join(ROOT_DIR, 'prefs.json');
-const CUSTOM_MODELS_DIR = path.join(ROOT_DIR, 'custom_models');
+const IS_PACKAGED = app.isPackaged;
+const DATA_DIR = IS_PACKAGED ? path.dirname(app.getPath('exe')) : path.resolve(__dirname, '..');
+const ASSETS_DIR = IS_PACKAGED ? path.join(__dirname, 'assets') : path.resolve(__dirname, '..');
+const STATE_FILE = path.join(DATA_DIR, 'state.json');
+const PREFS_FILE = path.join(DATA_DIR, 'prefs.json');
+const CUSTOM_MODELS_DIR = path.join(DATA_DIR, 'custom_models');
 
 const BASE_W = 240;
 const BASE_H = 260;
@@ -83,17 +85,17 @@ function listCustomModels() {
 
 function resolveModelUrl(modelKey) {
   if (modelKey === 'tall') {
-    return pathToFileURL(path.join(ROOT_DIR, 'plastic_stool_tall_clay.glb')).href;
+    return pathToFileURL(path.join(ASSETS_DIR, 'plastic_stool_tall_clay.glb')).href;
   }
   if (modelKey === 'chubby') {
-    return pathToFileURL(path.join(ROOT_DIR, 'plastic_stool_chubby_clay.glb')).href;
+    return pathToFileURL(path.join(ASSETS_DIR, 'plastic_stool_chubby_clay.glb')).href;
   }
   if (typeof modelKey === 'string' && modelKey.startsWith('custom:')) {
     const fname = modelKey.slice('custom:'.length);
     const full = path.join(CUSTOM_MODELS_DIR, fname);
     if (fs.existsSync(full)) return pathToFileURL(full).href;
   }
-  return pathToFileURL(path.join(ROOT_DIR, 'plastic_stool_tall_clay.glb')).href;
+  return pathToFileURL(path.join(ASSETS_DIR, 'plastic_stool_tall_clay.glb')).href;
 }
 
 function getEffectiveState() {
@@ -1093,7 +1095,7 @@ app.whenReady().then(() => {
     if (!fs.existsSync(STATE_FILE)) {
       fs.writeFileSync(STATE_FILE, JSON.stringify({ state: 'idle', ts: Date.now() }), 'utf8');
     }
-    fs.watch(ROOT_DIR, (_evtType, filename) => {
+    fs.watch(DATA_DIR, (_evtType, filename) => {
       if (filename === 'state.json') readAgyState();
     });
   } catch (_) {}
